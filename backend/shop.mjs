@@ -1,3 +1,5 @@
+import {acceso} from './auth.mjs'
+let session
 import {catalogo} from '../v24.mjs'
 import {linea} from '../tienda.mjs'
 import {readFile, readdir,writeFile,mkdir} from 'node:fs/promises'
@@ -25,8 +27,7 @@ export function validar(data){
 }
 export const query='query { shop { primaryDomain { host } } theme(id:"'+themeId+'"){id name role} '+catalogo.map(m=>m.handle+': productByIdentifier(identifier:{handle:"'+m.handle+'"}) { handle status onlineStoreUrl variants(first:250){pageInfo{hasNextPage} nodes{id price selectedOptions{name value}}}}').join(' ')+'}'
 export async function api(query,variables={}){
- const {SHOPIFY_SHOP:shop,SHOPIFY_ADMIN_TOKEN:token}=process.env
- if(!/^[a-z0-9-]+\.myshopify\.com$/.test(shop)||!token)throw Error('Falta configurar SHOPIFY_SHOP y SHOPIFY_ADMIN_TOKEN')
+ const {shop,token}=await (session??=acceso())
  const res=await fetch('https://'+shop+'/admin/api/2026-10/graphql.json',{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','X-Shopify-Access-Token':token},body:JSON.stringify({query,variables})})
  if(!res.ok)throw Error('Shopify HTTP '+res.status)
  const json=await res.json()

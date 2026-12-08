@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Backend Shopify local | [DA-017](checkpoints/DA-017.md) | Conectar Admin API y probar borrador |
+| Shopify | Autenticación V24 | [DA-018](checkpoints/DA-018.md) | Comprobar acceso Admin API |
