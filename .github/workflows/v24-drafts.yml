@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       clp:
-        description: Precios CLP en orden V24 sin Radal y precio anterior de Coigüe al final
+        description: Diez precios fijos, anterior Coigüe y cinco precios de Radal por ancho ascendente
         required: true
         type: string
 permissions:
