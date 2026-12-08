@@ -1,0 +1,6 @@
+# Solo Deco Arrayán
+Al iniciar lee README.md en main de chalf-ai/context-arness-decoarrayan y solo el checkpoint del origen pertinente. Si falta acceso declara desincronización y limita el trabajo a preparación local. Consulta históricos solo ante errores, conflictos o rollback.
+Define objetivo, exclusiones y prueba de aceptación desde el pedido actual. Los pendientes no autorizan acciones. Pregunta ante ambigüedad material. Verifica el recurso real y su versión recuperable antes de modificarlo. Mide disco antes y después de cargas pesadas y avisa antes de bajar de 50 GiB libres en Mac.
+Registra tarea y alcance antes de operar recursos compartidos. Si hay otra tarea superpuesta, reconcilia primero. En cada avance, bloqueo, corrección o cierre crea checkpoints/ID.md siguiendo PLANTILLA.md y actualiza la fila de README.md en el mismo commit a main. Nunca publiques secretos, datos personales o información comercial interna.
+Ejecuta sh validar.sh antes del commit con archivos preparados. Fetch antes de push, integra cambios ajenos y repite pruebas si cambia la base. Nunca fuerces push. Confirma SHA remoto antes de declarar sincronización.
+Para rollback revisa dependencias, aplica git revert al commit propio y registra nuevo checkpoint con verificación. Los sistemas externos requieren restauración independiente autorizada y comprobada.
