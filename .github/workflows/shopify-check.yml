@@ -12,6 +12,13 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test tienda.test.mjs backend/*.test.mjs
+      - name: Verificar conexión antes de evaluar los modelos V24
+        env:
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          SHOPIFY_ADMIN_TOKEN: ${{ secrets.SHOPIFY_ADMIN_TOKEN }}
+        run: node --input-type=module -e "import {probe} from './backend/verify.mjs'; await probe()"
       - name: Comprobar tienda y catálogo sin publicar
         env:
           SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
