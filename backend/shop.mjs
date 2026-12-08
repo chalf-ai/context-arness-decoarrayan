@@ -31,7 +31,7 @@ export async function api(query,variables={}){
  const res=await fetch('https://'+shop+'/admin/api/2026-10/graphql.json',{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','X-Shopify-Access-Token':token},body:JSON.stringify({query,variables})})
  if(!res.ok)throw Error('Shopify HTTP '+res.status)
  const json=await res.json()
- if(json.errors?.length||!json.data)throw Error('GraphQL rechazado: '+(json.errors?.[0]?.extensions?.code??'verificar esquema'))
+ if(json.errors?.length||!json.data)throw Error('GraphQL: '+(json.errors?.[0]?.message||'sin datos').slice(0,180))
  return json.data
 }
 const root=fileURLToPath(new URL('./theme/',import.meta.url))
