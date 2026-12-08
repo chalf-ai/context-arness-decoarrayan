@@ -1,0 +1,11 @@
+<h1>¿Qué sofá buscas?</h1>
+<form action="{{ routes.search_url }}"><input name="q" required placeholder="Modelo, color o medida"><input type="hidden" name="type" value="product"><button>Buscar</button></form>
+<h2>Explora nuestros sofás</h2><section>
+{% assign modelos = 'radal,arrayan,peumo,quillay,canelo,maiten,lingue,coigue,ulmo,notro,boldo' | split: ',' %}
+{% for modelo in modelos %}
+{% assign item = all_products[modelo] %}
+{% if item != blank %}{% render 'card', item: item %}{% elsif request.design_mode %}<p>Falta {{ modelo | escape }}</p>{% endif %}
+{% endfor %}</section>
+{% schema %}
+{"name":"Sofás V24","settings":[]}
+{% endschema %}

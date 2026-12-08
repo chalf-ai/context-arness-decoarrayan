@@ -1,0 +1,1 @@
+<h1>Resultados</h1>{% paginate search.results by 24 %}<section>{% for item in search.results %}{% if item.object_type == "product" %}{% render "card", item: item %}{% endif %}{% else %}Sin resultados{% endfor %}</section>{{ paginate | default_pagination }}{% endpaginate %}

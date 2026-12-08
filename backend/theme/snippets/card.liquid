@@ -1,0 +1,1 @@
+<a href="{{ item.url }}">{% if item.featured_image %}{{ item.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% endif %}<h3>{{ item.title | escape }}</h3>{% if item.price_varies %}Desde {% endif %}{{ item.price | money }}{% unless item.available %} · Agotado{% endunless %}</a>

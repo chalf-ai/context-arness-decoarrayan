@@ -1,0 +1,1 @@
+<h1>{{ collection.title | escape }}</h1>{% paginate collection.products by 24 %}<section>{% for item in collection.products %}{% render "card", item: item %}{% endfor %}</section>{{ paginate | default_pagination }}{% endpaginate %}
