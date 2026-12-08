@@ -1,0 +1,16 @@
+<section class="da-cart">
+<a href="{{ routes.root_url }}#sofas">← Seguir comprando</a>
+<h1>Tu carrito</h1>
+{% if cart.empty? %}<p>Tu carrito está vacío.</p><a class="btn btn-primary" href="{{ routes.root_url }}">Explorar sofás</a>
+{% else %}
+<form action="{{ routes.cart_url }}" method="post">
+<div>{% for item in cart.items %}
+<article class="da-line">
+<div class="da-thumb">{% if item.image %}{{ item.image | image_url: width: 360 | image_tag }}{% elsif item.product.tags contains 'deco-v24' %}{% render 'photo', item: item.product %}{% else %}<img src="{{ 'deco-arrayan-symbol.png' | asset_url }}" alt="Deco Arrayán">{% endif %}</div>
+<div><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2><p>{{ item.variant.title | escape }}</p>
+<div class="da-actions"><label>Cantidad <input name="updates[]" type="number" min="0" value="{{ item.quantity }}" required></label><a href="{{ item.url_to_remove }}">Quitar</a></div></div>
+<strong>{{ item.final_line_price | money | replace: ',', '.' }}</strong></article>
+{% endfor %}<button class="da-update" name="update" type="submit">Actualizar carrito</button></div>
+<aside><h2>Resumen de compra</h2><p><span>Subtotal</span><strong>{{ cart.total_price | money | replace: ',', '.' }}</strong></p>
+{% if cart.requires_shipping %}El despacho se calcula en el siguiente paso.{% else %}Sin costo de despacho.{% endif %}
+<button class="da-pay" type="submit" name="checkout">Ir al pago →</button></aside></form>{% endif %}</section>

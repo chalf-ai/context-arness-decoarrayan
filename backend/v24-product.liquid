@@ -1,17 +1,17 @@
 {% assign current = product.selected_or_first_available_variant %}
 <div class="v24-detail">
-<div class="v24-gallery">{% render 'photo', item: product %}</div>
+<div class="v24-gallery" data-original="{{ product.variants.first.option1 | escape }}">{% render 'photo', item: product %}</div>
 <div><a href="{{ routes.root_url }}#sofas">← Todos los sofás</a>
 <h1>{{ product.title | escape }}</h1>
 {% form 'product', product, class: 'v24-buy' %}
 {{ form.errors | default_errors }}
-<output aria-live="polite">{{ current.price | money }}</output>
+<output aria-live="polite">{{ current.price | money | replace: ',', '.' }}</output>
 {% for option in product.options_with_values %}
 <fieldset><legend>{{ option.name | escape }}</legend>
-{% for choice in option.values %}<label><input type="radio" name="options[{{ option.name | escape }}]" value="{{ choice | escape }}" {% if choice.selected %}checked{% endif %}>{{ choice | escape }}</label>{% endfor %}
+{% for choice in option.values %}<label><input type="radio" name="options[{{ option.name | escape }}]" value="{{ choice | escape }}" {% if choice.selected %}checked{% endif %}>{% if option.name == 'Color' %}{% render 'tone', model: product.handle, color: choice %}{% endif %}{{ choice | escape }}</label>{% endfor %}
 </fieldset>{% endfor %}
 <select name="id" required aria-label="Combinación">
-{% for v in product.variants %}<option data-options="{{ v.options | json | escape }}" data-price="{{ v.price | money | escape }}" data-image="{% if v.featured_image %}{{ v.featured_image | image_url: width: 1200 }}{% endif %}" value="{{ v.id }}" {% if v.id == current.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money }}</option>{% endfor %}
+{% for v in product.variants %}<option data-options="{{ v.options | json | escape }}" data-price="{{ v.price | money | escape }}" data-image="{% if v.featured_image %}{{ v.featured_image | image_url: width: 1200 }}{% endif %}" value="{{ v.id }}" {% if v.id == current.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} · {{ v.price | money | replace: ',', '.' }}</option>{% endfor %}
 </select>
 <label>Cantidad <input name="quantity" type="number" min="1" max="9" value="1" required></label>
 <button class="btn btn-primary" type="submit" {% unless current.available %}disabled{% endunless %}>Agregar al carrito</button>

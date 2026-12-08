@@ -36,7 +36,7 @@
 ;(()=>{
  document.querySelector('[data-back-top]')?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))
  document.querySelectorAll('.card-preview').forEach(el=>{
-  const toggle=open=>{el.dataset.previewState=open?'open':'closed';el.querySelector('.card-preview-caption').textContent=open?'Como cama':'Como sofá'}
+  const toggle=open=>{el.classList.toggle('is-open',open);el.dataset.previewState=open?'open':'closed';el.querySelector('.card-preview-caption').textContent=open?'Como cama':'Como sofá'}
   el.addEventListener('mouseenter',()=>toggle(true))
   el.addEventListener('mouseleave',()=>toggle(false))
   if(el.closest('.v24-gallery')){
@@ -47,6 +47,7 @@
  if(!form)return
  const select=form.querySelector('select[name=id]'),out=form.querySelector('output'),button=form.querySelector('[type=submit]')
  const gallery=document.querySelector('.v24-gallery'), original=gallery.innerHTML
+ const note=document.createElement('p');note.className='da-note';note.setAttribute('aria-live','polite');gallery.after(note)
  const sync=()=>{
   const values=Array.from(form.querySelectorAll('fieldset'),f=>f.querySelector(':checked')?.value)
   const v=Array.from(select.options).find(o=>o.dataset.options===JSON.stringify(values))
@@ -57,6 +58,7 @@
   const url=new URL(location.href)
   if(v)url.searchParams.set('variant',v.value);else url.searchParams.delete('variant')
   history.replaceState(null,'',url)
+  note.textContent=!v?.dataset.image&&gallery.dataset.original&&values[0]!==gallery.dataset.original?'Elegiste '+values[0]+'. La foto muestra '+gallery.dataset.original+'.':''
   if(v?.dataset.image){
    const img=new Image();img.src=v.dataset.image;img.alt=values.join(' · ');gallery.replaceChildren(img)
   }else if(gallery.firstElementChild?.tagName==='IMG')gallery.innerHTML=original

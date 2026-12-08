@@ -1,0 +1,6 @@
+<section class="container" id="telas"><h2>Telas y colores</h2><p>Elige un tono para ver el sofá en esa variante. Los colores de pantalla son orientativos. Puedes comparar las telas en nuestro showroom.</p><div class="da-fabrics">
+{% for modelo in modelos %}{% assign p = all_products[modelo] %}{% if p != blank %}<article class="da-fabric"><h3><a href="{{ p.url }}">{{ p.title | escape }}</a></h3>{% render 'fabric', model: modelo %}
+<div class="da-palette">{% for option in p.options_with_values %}{% if option.name == 'Color' %}{% for color in option.values %}
+{% assign chosen = p.variants | where: 'option1', color.name | first %}
+<a class="da-chip" href="{{ p.url }}?variant={{ chosen.id }}">{% render 'tone', model: modelo, color: color %}{{ color | escape }}</a>
+{% endfor %}{% endif %}{% endfor %}</div></article>{% endif %}{% endfor %}</div></section>
