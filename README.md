@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Recuperación Checkout Pro | [DA-048](checkpoints/DA-048.md) | Verificar cuenta receptora |
+| Shopify | Recuperación Checkout Pro | [DA-049](checkpoints/DA-049.md) | Autenticar proveedor desde perfil administrador |
