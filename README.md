@@ -4,5 +4,5 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 | Origen | Estado | Último checkpoint | Próxima comprobación |
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
-| Diseño | Corrección histórica | [DA-002](checkpoints/DA-002.md) | Identificar versión original |
+| Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
 | Shopify | Autenticación comercial pendiente | [DA-006](checkpoints/DA-006.md) | Validar dominio y permisos |
