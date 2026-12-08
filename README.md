@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Carrito y tema RC2 | [DA-036](checkpoints/DA-036.md) | Validar resultado del pago y galería |
+| Shopify | RC2 publicada, pago bloqueado | [DA-037](checkpoints/DA-037.md) | Validar resultado del pago y galería |
