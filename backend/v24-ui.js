@@ -33,3 +33,33 @@
  window.addEventListener('hashchange',filter)
  filter()
 })()
+;(()=>{
+ document.querySelector('[data-back-top]')?.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}))
+ document.querySelectorAll('.card-preview').forEach(el=>{
+  const toggle=open=>{el.dataset.previewState=open?'open':'closed';el.querySelector('.card-preview-caption').textContent=open?'Como cama':'Como sofá'}
+  el.addEventListener('mouseenter',()=>toggle(true))
+  el.addEventListener('mouseleave',()=>toggle(false))
+  if(el.closest('.v24-gallery')){
+   const b=document.createElement('button');b.type='button';b.textContent='Ver sofá abierto / cerrado';b.onclick=()=>toggle(el.dataset.previewState!=='open');el.after(b)
+  }
+ })
+ const form=document.querySelector('.v24-buy')
+ if(!form)return
+ const select=form.querySelector('select[name=id]'),out=form.querySelector('output'),button=form.querySelector('[type=submit]')
+ const gallery=document.querySelector('.v24-gallery'), original=gallery.innerHTML
+ const sync=()=>{
+  const values=Array.from(form.querySelectorAll('fieldset'),f=>f.querySelector(':checked')?.value)
+  const v=Array.from(select.options).find(o=>o.dataset.options===JSON.stringify(values))
+  select.value=v?.value||''
+  button.disabled=!v||v.disabled
+  button.textContent=button.disabled?'No disponible':'Agregar al carrito'
+  out.textContent=v?.dataset.price||'Sin combinación'
+  const url=new URL(location.href)
+  if(v)url.searchParams.set('variant',v.value);else url.searchParams.delete('variant')
+  history.replaceState(null,'',url)
+  if(v?.dataset.image){
+   const img=new Image();img.src=v.dataset.image;img.alt=values.join(' · ');gallery.replaceChildren(img)
+  }else if(gallery.firstElementChild?.tagName==='IMG')gallery.innerHTML=original
+ }
+ if(form.querySelector('fieldset')){select.hidden=true;form.addEventListener('change',sync);sync()}
+})()

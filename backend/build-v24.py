@@ -31,6 +31,32 @@ files['sections/sofas.liquid']=section.encode()
 files['assets/base.css']=(css+'\n[hidden]{display:none!important}.card-photo img{width:100%;height:100%;object-fit:cover}.container img{max-width:100%}').encode()
 files['assets/v24.js']=(root/'v24-ui.js').read_bytes()
 files["snippets/card.liquid"]=(root/"v24-card.liquid").read_bytes()
+cards=re.findall(r'<article class="product-card" data-product="(.*?)">(.*?)</article>',html,re.S)
+assert len(cards)==11
+photo="""{% if item.featured_image %}{{ item.featured_image | image_url: width: 1200 | image_tag }}{% else %}{% case item.handle %}"""
+fallback=''
+for h,body in cards:
+ pic=re.search(r'<div class="card-photo">\s*<a [^>]*>(.*?)</a>',body,re.S)[1]
+ pic=re.sub(r'width: [\d.]+px; height: [\d.]+px;', 'aspect-ratio: 3/2;',pic)
+ photo+="{% when '"+h+"' %}"+rewrite(pic)
+ title=re.search('<h3.*?>(.*?)</h3>',body,re.S)[1]
+ title=re.sub('<[^>]*>','',title)
+ fallback+="{% when '"+h+"' %}<article class='product-card'><div class='card-photo'>"+rewrite(pic)+"</div><div class='card-body'><h3>"+title+"</h3><p>Vista previa · Producto en borrador</p></div></article>"
+files['snippets/photo.liquid']=(photo+'{% endcase %}{% endif %}').encode()
+files['snippets/preview.liquid']=('{% case modelo %}'+fallback+'{% endcase %}').encode()
+section=section.replace('<p>Falta {{ modelo | escape }}</p>',"{% render 'preview', modelo: modelo %}")
+showroom=re.search(r'<section class="showroom-section".*?</section>',html,re.S)[0]
+showroom=re.sub(r'<iframe.*?</iframe>','<img src="./v24_files/terraza-santo-domingo-editorial-v2.webp" alt="Terraza en Santo Domingo">',showroom,flags=re.S)
+section=section.replace('{% schema %}',rewrite(showroom)+'{% schema %}')
+files['sections/sofas.liquid']=section.encode()
+footer=re.search(r'<footer .*?</footer>',html,re.S)[0].replace('Prototipo visual. Precios e imágenes de referencia.','')
+footer=re.sub(r'<button[^>]*>Mi carrito</button>',"""<a href="{{ routes.cart_url }}">Mi carrito</a>""",footer)
+files['layout/theme.liquid']=layout.replace('</body>',rewrite(footer)+'</body>').encode()
+files['templates/product.liquid']=(root/'v24-product.liquid').read_bytes()
+files['assets/base.css']+=b"""
+.v24-detail{display:grid;grid-template-columns:1.4fr 1fr;gap:5vw;padding:4vw 0}.v24-gallery{min-width:0}.v24-gallery .card-preview{display:block;position:relative;aspect-ratio:1.5}.v24-buy{display:grid;gap:20px;margin:24px 0}.v24-buy output{font-size:1.6rem}.v24-buy fieldset{border:0;padding:0}.v24-buy label{display:inline-flex;align-items:center;gap:7px;padding:10px;border:1px solid #ddd;border-radius:6px;margin:5px 4px 0 0}.v24-buy label:has(:checked){border-color:currentColor}.v24-buy input{font-size:16px}.card-photo .visual-media img{max-width:none}.v24-gallery img{max-width:100%}@media(max-width:760px){.v24-detail{grid-template-columns:1fr}}
+"""
+
 for k,data in files.items():
  if k.endswith('.liquid'):
   for bad in [b'chatgpt.site',b'v24_files',b'chatgpt.com',b'example.com',b'preview-commerce']:
