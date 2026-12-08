@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Conector habilitado | [DA-005](checkpoints/DA-005.md) | Comparar contenido en main |
 | Diseño | Corrección histórica | [DA-002](checkpoints/DA-002.md) | Identificar versión original |
-| Shopify | Preparación documentada | [DA-003](checkpoints/DA-003.md) | Validar conexión comercial |
+| Shopify | Autenticación comercial pendiente | [DA-006](checkpoints/DA-006.md) | Validar dominio y permisos |
