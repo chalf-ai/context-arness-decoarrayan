@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | App activa sin instalar | [DA-020](checkpoints/DA-020.md) | Confirmar permisos de instalación |
+| Shopify | App instalada y autorizada | [DA-021](checkpoints/DA-021.md) | Verificar autenticación API |

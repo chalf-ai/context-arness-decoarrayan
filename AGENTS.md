@@ -5,3 +5,5 @@ Registra tarea y alcance antes de operar recursos compartidos. Si hay otra tarea
 Ejecuta sh validar.sh antes del commit con archivos preparados. Fetch antes de push, integra cambios ajenos y repite pruebas si cambia la base. Nunca fuerces push. Confirma SHA remoto antes de declarar sincronización.
 Para rollback revisa dependencias, aplica git revert al commit propio y registra nuevo checkpoint con verificación. Los sistemas externos requieren restauración independiente autorizada y comprobada.
 Al recuperar contexto, respeta la última corrección explícita del usuario. No infieras nombres desde memoria general. Distingue extractos de chats completos y estados registrados de verificaciones actuales.
+
+Autonomía del proyecto: ejecutar de principio a fin las tareas solicitadas sin pedir confirmaciones rutinarias ni repetir autorizaciones vigentes, incluso al cambiar de chat o reintentar. Reutilizar el alcance aprobado y consultar solo ante decisiones materiales o confirmaciones obligatorias. DA-021 documenta la autorización de Shopify.
