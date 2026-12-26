@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Catálogo e Instagram preparados en la revisión local 7b654f8 | [DA-079](checkpoints/DA-079.md) | Validar el resultado en la vista previa real del Laboratorio |
+| Shopify | Ampliación del borrador con sofás cama y ofertas tras la primera prueba | [DA-080](checkpoints/DA-080.md) | Mover Conócenos antes de ubicación y probar los accesos al catálogo filtrado |
