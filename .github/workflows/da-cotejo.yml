@@ -1,0 +1,86 @@
+name: Cotejo puntual de catálogo
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        required: true
+        type: choice
+        options: [check, apply]
+        default: check
+permissions:
+  contents: read
+concurrency:
+  group: catalogo-acotado
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Cotejar plan autorizado
+        env:
+          ACTION: ${{ inputs.operation }}
+          PRIVATE_PLAN: ${{ secrets.DA_VARIANTS_81573E10 }}
+          SHOPIFY_SHOP: ${{ secrets.SHOPIFY_SHOP }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {api} from './backend/shop.mjs'
+          import {createHash} from 'node:crypto'
+          import {strict as assert} from 'node:assert'
+          const raw = process.env.PRIVATE_PLAN
+          const apply = process.env.ACTION === 'apply'
+          let phase = 'plan'
+          try {
+            assert.equal(createHash('sha256').update(raw.trim()).digest('hex'),'81573e101478134c5080caf97c7909b12c14c112755ae1f88e8e5c815c634fb2')
+            const plan = Object.entries(JSON.parse(raw))
+            const read = async () => {
+              phase = 'lectura'
+              const res = await api('query Snapshot {shop{primaryDomain{host} currencyCode} currentAppInstallation{accessScopes{handle}} '+
+                plan.map(([handle],i)=> 'p'+i+':productByIdentifier(identifier:{handle:"'+handle+'"}){id handle status variants(first:100){pageInfo{hasNextPage} nodes{id price compareAtPrice}}}').join(' ')+'}')
+              phase = 'tienda'
+              assert.equal(res.shop.primaryDomain.host,'www.decoarrayan.cl')
+              assert.equal(res.shop.currencyCode,'CLP')
+              phase = 'permisos'
+              assert(res.currentAppInstallation.accessScopes.some(s=>s.handle==='write_products'))
+              phase = 'cotejo'
+              return plan.flatMap(([handle,rows],i)=>{
+                const p=res['p'+i]
+                assert.equal(p.handle,handle)
+                assert.equal(p.status,'ACTIVE')
+                assert(!p.variants.pageInfo.hasNextPage)
+                assert.equal(p.variants.nodes.length,rows.length)
+                const variants=[]
+                for(const [key,price,was,target,compare] of rows) {
+                  const id='gid://shopify/ProductVariant/'+key
+                  const v=p.variants.nodes.find(o=>o.id===id)
+                  const same=(a,b)=>Number(v.price)===a && (v.compareAtPrice===null ? null : Number(v.compareAtPrice))===b
+                  if (same(target,compare)) continue
+                  assert(same(price,was))
+                  variants.push({id,price:String(target),compareAtPrice:compare===null?null:String(compare)})
+                }
+                return variants.length?[{productId:p.id,variants}]:[]
+              })
+            }
+            const pending=await read()
+            if (apply) {
+              for(const body of pending) {
+                phase='actualizacion'
+                const res=await api('mutation Update($productId:ID!,$variants:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$productId, variants:$variants, allowPartialUpdates:false){productVariants{id} userErrors{code}}}',body)
+                const result=res.productVariantsBulkUpdate
+                assert.equal(result.userErrors.length,0)
+                assert.equal(result.productVariants.length,body.variants.length)
+              }
+              assert.equal((await read()).length,0)
+              console.log('Actualización cotejada')
+            } else console.log('Lectura y permisos verificados')
+          } catch {
+            console.error('Operación detenida en '+phase)
+            process.exitCode=1
+          }
+          NODE
