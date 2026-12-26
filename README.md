@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Ampliación del borrador con sofás cama y ofertas tras la primera prueba | [DA-080](checkpoints/DA-080.md) | Mover Conócenos antes de ubicación y probar los accesos al catálogo filtrado |
+| Shopify | Suscripción antes de Conócenos incorporada al alcance del borrador | [DA-081](checkpoints/DA-081.md) | Validar el orden y el formulario sin registrar contactos |
