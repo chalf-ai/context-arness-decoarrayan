@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Ficha y carrusel de portada en desarrollo | [DA-057](checkpoints/DA-057.md) | Comprobar selección y despacho en el laboratorio |
+| Shopify | Imágenes incorporadas al borrador y código preparado | [DA-058](checkpoints/DA-058.md) | Validar ficha y carrusel del borrador en móvil y escritorio. |
