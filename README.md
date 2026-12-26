@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Paleta de cinco tonos incluida en la revisión del Laboratorio | [DA-063](checkpoints/DA-063.md) | Probar muestras, enlaces por variante y contenido de cada sofá. |
+| Shopify | Escenas propias y selector de telas preparados para la vista previa | [DA-064](checkpoints/DA-064.md) | Contrastar cada foto y precio con la variante seleccionada. |
