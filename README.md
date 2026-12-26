@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Galería y jerarquía tipográfica listas en local | [DA-103](checkpoints/DA-103.md) | Verificar y sincronizar solo el Laboratorio |
+| Shopify | Videos probados en el borrador y ajuste móvil preparado | [DA-104](checkpoints/DA-104.md) | Aplicar dos estilos y validar de nuevo |
