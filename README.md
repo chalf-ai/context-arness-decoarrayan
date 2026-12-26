@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Versión de partida y originales de Instagram verificados | [DA-078](checkpoints/DA-078.md) | Preparar y probar exclusivamente en el borrador |
+| Shopify | Catálogo e Instagram preparados en la revisión local 7b654f8 | [DA-079](checkpoints/DA-079.md) | Validar el resultado en la vista previa real del Laboratorio |
