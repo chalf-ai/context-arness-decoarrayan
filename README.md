@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Tarjetas compactas listas para revisión | [DA-055](checkpoints/DA-055.md) | Recoger comentarios sobre el borrador |
+| Shopify | Ficha de producto en preparación | [DA-056](checkpoints/DA-056.md) | Verificar galería, opciones y contenido de entregas |
