@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Escenas propias y selector de telas preparados para la vista previa | [DA-064](checkpoints/DA-064.md) | Contrastar cada foto y precio con la variante seleccionada. |
+| Shopify | Corrección de cambio de tono durante la verificación de fichas | [DA-065](checkpoints/DA-065.md) | Repetir pruebas de escenas, precio y formulario en todos los modelos. |
