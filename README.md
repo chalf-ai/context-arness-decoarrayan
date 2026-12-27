@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Shopify · Publicación autorizada tras validar Ofertas | [DA-147](checkpoints/DA-147.md) | Verificar versiones, importes, navegación y respaldo antes de servir la revisión |
+| Shopify | Shopify · Respaldo confirmado y mejora de Ofertas preparada | [DA-148](checkpoints/DA-148.md) | Validar en Laboratorio y comprobar importes de Shopify antes de publicar |
