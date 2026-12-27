@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Laboratorio v14 con carrusel y Ofertas animados verificado | [DA-139](checkpoints/DA-139.md) | Mantener la v13 pública y la v14 sin publicar hasta nueva instrucción |
+| Shopify | Ajuste de tarjetas y carrusel de Ofertas en Laboratorio | [DA-140](checkpoints/DA-140.md) | Verificar descuentos, deslizamiento y enlaces en escritorio y celular |
