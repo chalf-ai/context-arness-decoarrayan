@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Miniaturas verificadas en el pago para la muestra | [DA-127](checkpoints/DA-127.md) | Completar asociaciones pendientes de sofás y comprobar todas las variantes |
+| Shopify | Laboratorio v12 alineado y fotos de variantes verificadas al pagar | [DA-128](checkpoints/DA-128.md) | Mantener la campaña inactiva en el borrador sin publicar |
