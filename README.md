@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Tienda v21 publicada · collage y galerías de telas verificados | [DA-186](checkpoints/DA-186.md) | Cerrado. Se mantiene la versión anterior recuperable. |
+| Shopify | Navegación · entrada directa a todas las secciones | [DA-187](checkpoints/DA-187.md) | Revisar navegación vertical y probar el cambio de secciones en Laboratorio. |
