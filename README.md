@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Telas · referencias y cambio de imagen en tarjetas | [DA-182](checkpoints/DA-182.md) | Comprobar cada foto en la galería y al pasar el cursor por la tarjeta. |
+| Shopify | Telas · galería y vista al pasar el cursor probadas | [DA-183](checkpoints/DA-183.md) | Actualizar el diseño de telas del tema y comprobar el resultado en producción. |
