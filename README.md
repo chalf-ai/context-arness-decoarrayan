@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Telas por metro · venta pública habilitada y verificada | [DA-175](checkpoints/DA-175.md) | Mantener el control por rollos para una solicitud posterior. |
+| Shopify | Telas · integración con el catálogo y carrusel de productos | [DA-176](checkpoints/DA-176.md) | Validar la navegación, las tarjetas y la compra por metro en Laboratorio. |
