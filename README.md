@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Telas · publicación detenida para revisión | [DA-172](checkpoints/DA-172.md) | Mostrar el borrador navegable sin activar productos. Esperar aprobación posterior. |
+| Shopify | Telas · visibilidad en producción autorizada | [DA-173](checkpoints/DA-173.md) | Activar los diez diseños y comprobar el recorrido público en escritorio y móvil. |
