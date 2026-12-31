@@ -5,4 +5,4 @@ Leer [reglas](AGENTS.md). Cada cambio actualiza este índice. Solo main directo.
 |---|---|---|---|
 | Contexto | Recuperación parcial | [DA-007](checkpoints/DA-007.md) | Verificar sincronización |
 | Diseño | Mamá v24 identificada | [DA-008](checkpoints/DA-008.md) | Validar interfaz y fuente |
-| Shopify | Prototipo v23 · ajustes locales listos para prueba | [DA-205](checkpoints/DA-205.md) | Verificar solo en la copia sin publicar y cotejar con el commit. |
+| Shopify | Prototipo v23 · verificación de compra y selección de color | [DA-206](checkpoints/DA-206.md) | Agrupar variantes por diseño y repetir la compra desde las dos categorías. |
